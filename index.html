@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saturn Astro</title>
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Saturn%20Astro%22%2C%22short_name%22%3A%22Saturn%22%2C%22start_url%22%3A%22.%2Fsaturn-astro-app.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000%22%2C%22theme_color%22%3A%22%23000%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23ef4444'/%3E%3Cellipse cx='50' cy='55' rx='38' ry='12' fill='none' stroke='%23ef4444' stroke-width='6' transform='rotate(-15 50 50)'/%3E%3C/svg%3E%22,%22sizes%22%3A%22100x100%22,%22type%22%3A%22image/svg+xml%22%7D%5D%7D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><circle cx='50' cy='50' r='22' fill='%23ef4444'/><ellipse cx='50' cy='55' rx='38' ry='12' fill='none' stroke='%23ef4444' stroke-width='6' transform='rotate(-15 50 50)'/></svg>">
+<style>
+:root{--bg:#000;--accent:#ef4444;--accent2:#ff6600;--muted:#9aa4b2;--text:#fff}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;}
+header{display:flex;align-items:center;gap:12px;padding:18px;justify-content:center;border-bottom:1px solid rgba(255,255,255,0.03);flex-wrap:wrap}
+header img{width:56px;height:56px}
+h1{margin:0;font-size:20px;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;color:transparent}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px}
+button.btn{background:linear-gradient(90deg,var(--accent),var(--accent2));border:none;color:#000;padding:10px 12px;border-radius:12px;cursor:pointer;font-weight:700}
+.wrap{max-width:960px;margin:0 auto;padding:14px}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:12px}
+.card{background:#071018;border-radius:12px;padding:10px}
+img.prod{width:100%;height:140px;object-fit:cover;border-radius:8px}
+input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:#08121a;color:var(--text);margin-top:8px}
+.notice{padding:10px;border-radius:8px;background:#08121a;border:1px dashed rgba(255,255,255,0.03);margin-top:8px}
+#a2hs{position:fixed;left:12px;right:12px;bottom:20px;background:#07090a;border-radius:12px;padding:12px;display:none;align-items:center;gap:12px;border:1px solid rgba(255,255,255,0.04);z-index:9999}
+#a2hs p{margin:0;font-size:14px} #a2hs button{background:var(--accent);border:none;color:#000;padding:8px 10px;border-radius:8px;font-weight:800;cursor:pointer}
+#ios-instr{position:fixed;left:8px;right:8px;top:12%;max-width:600px;margin:0 auto;background:#060606;padding:14px;border-radius:12px;display:none;z-index:10000;border:1px solid rgba(255,255,255,0.04)}
+#ios-instr h4{margin:0 0 8px 0} #ios-instr p{margin:0 0 8px 0;color:var(--muted)}
+@media (max-width:480px){#a2hs{left:8px;right:8px;bottom:12px;padding:10px}}
+</style>
+</head>
+<body>
+<header>
+<img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSJyZWQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDI1NiAyNTYiPjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iNjAiLz48ZWxsaXBzZSBjeD0iMTI4IiBjeT0iMTI4IiByeD0iMTEwIiByeT0iMzAiLz48L3N2Zz4=" alt="Red Saturn Logo">
+<h1>SATURN ASTRO</h1>
+</header>
+<nav>
+<button class="btn" onclick="showPage('home')">Home</button>
+<button class="btn" onclick="showPage('specials')">Specials</button>
+<button class="btn" onclick="showPage('talk')">Talk to Employee</button>
+<button class="btn" onclick="showPage('cyo')">CYO</button>
+<button class="btn" onclick="showPage('cart')">Cart</button>
+<button class="btn" onclick="showPage('admin')">Admin</button>
+</nav>
+<div id="home" class="page active wrap">
+<h2>Products</h2><div class="grid" id="product-list"></div></div>
+<div id="specials" class="page wrap"><h2>Specials</h2><div id="specials-content">No specials yet.</div></div>
+<div id="talk" class="page wrap">
+<h2>Talk to an Employee</h2>
+<input type="email" id="talk-email" placeholder="Your Email">
+<textarea id="talk-message" placeholder="Your Message"></textarea>
+<button class="btn" onclick="sendMessage()">Send</button>
+</div>
+<div id="cyo" class="page wrap">
+<h2>Create Your Own Product</h2>
+<input type="email" id="cyo-email" placeholder="Your Email">
+<input type="tel" id="cyo-phone" placeholder="Your Phone Number">
+<input type="text" id="cyo-address" placeholder="Your Address">
+<textarea id="cyo-product" placeholder="Describe your product"></textarea>
+<button class="btn" onclick="addCYOToCart()">Add to Cart</button>
+</div>
+<div id="cart" class="page wrap">
+<h2>Your Cart</h2>
+<div id="cart-items">Cart is empty.</div>
+<button class="btn" onclick="placeOrder()">Order</button>
+</div>
+<div id="admin" class="page wrap">
+<h2>Admin Login</h2>
+<input type="password" id="admin-pass" placeholder="Password">
+<button class="btn" onclick="loginAdmin()">Login</button>
+<div id="admin-panel" style="display:none;">
+<h3>Manage Products</h3>
+<input type="text" id="new-title" placeholder="Product Title">
+<input type="number" id="new-price" placeholder="Price">
+<input type="file" id="new-image" accept="image/*">
+<button class="btn" onclick="addProduct()">Add Product</button>
+<div id="admin-products"></div>
+<h3>Specials</h3>
+<textarea id="specials-text" placeholder="Specials text"></textarea>
+<button class="btn" onclick="updateSpecials()">Update Specials</button>
+<h3>Messages</h3><div id="admin-messages">No messages yet.</div>
+<h3>Orders</h3><div id="admin-orders">No orders yet.</div>
+<button class="btn" onclick="factoryReset()">Factory Reset</button>
+</div></div>
+
+<div id="a2hs">
+<p>Add Saturn Astro to your home screen for full mini-app experience!</p>
+<button onclick="dismissA2HS()">Add</button>
+</div>
+<div id="ios-instr"><h4>iOS Instructions</h4><p>Tap the share icon and select 'Add to Home Screen' to install.</p><button onclick="document.getElementById('ios-instr').style.display='none'">Close</button></div>
+
+<script>
+let products = JSON.parse(localStorage.getItem('products'))||[];
+let cart=JSON.parse(localStorage.getItem('cart'))||[];
+let messages=JSON.parse(localStorage.getItem('messages'))||[];
+let orders=JSON.parse(localStorage.getItem('orders'))||[];
+let specials=localStorage.getItem('specials')||"No specials yet.";
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='cart') renderCart();if(id==='home') renderProducts();if(id==='admin') renderAdmin();if(id==='specials') document.getElementById('specials-content').innerText=specials;}
+function renderProducts(){const list=document.getElementById('product-list');list.innerHTML='';products.forEach((p,i)=>{list.innerHTML+=`<div class="card"><img class="prod" src="${p.image}" alt="${p.title}"><h4>${p.title}</h4><p>$${p.price}</p><button class="btn" onclick='addToCart(${i})'>Add to Cart</button></div>`})}
+function addToCart(i){cart.push(products[i]);localStorage.setItem('cart',JSON.stringify(cart));alert('Added to cart')}
+function renderCart(){const cartDiv=document.getElementById('cart-items');if(cart.length===0){cartDiv.innerHTML='Cart is empty.';return;}cartDiv.innerHTML=cart.map(c=>`<div>${c.title} - $${c.price}</div>`).join('')}
+function placeOrder(){if(cart.length===0){alert('Cart empty');return;}let email=prompt('Enter your email');let phone=prompt('Enter your phone');let addr=prompt('Enter your address');if(!email||!phone||!addr){alert('All fields required');return;}orders.push({items:[...cart],email,phone,addr});localStorage.setItem('orders',JSON.stringify(orders));cart=[];localStorage.setItem('cart',JSON.stringify(cart));renderCart();alert('Order placed')}
+function sendMessage(){const email=document.getElementById('talk-email').value;const msg=document.getElementById('talk-message').value;if(!email||!msg){alert('Fill all fields');return;}messages.push({email,msg});localStorage.setItem('messages',JSON.stringify(messages));document.getElementById('talk-email').value='';document.getElementById('talk-message').value='';alert('Message sent')}
+function addCYOToCart(){const email=document.getElementById('cyo-email').value;const phone=document.getElementById('cyo-phone').value;const addr=document.getElementById('cyo-address').value;const prod=document.getElementById('cyo-product').value;if(!email||!phone||!addr||!prod){alert('Fill all fields');return;}cart.push({title:prod,price:0,image:'',custom:true,email,phone,addr});localStorage.setItem('cart',JSON.stringify(cart));alert('Custom order added to cart')}
+function loginAdmin(){const pass=document.getElementById('admin-pass').value;if(pass==='335236'){document.getElementById('admin-panel').style.display='block';renderAdmin()}else{alert('Wrong password')}}
+function addProduct(){const title=document.getElementById('new-title').value;const price=document.getElementById('new-price').value;const file=document.getElementById('new-image').files[0];if(!title||!price||!file){alert('Fill all fields');return;}const reader=new FileReader();reader.onload=function(e){products.push({title,price,image:e.target.result});localStorage.setItem('products',JSON.stringify(products));renderProducts();renderAdmin()};reader.readAsDataURL(file)}
+function updateSpecials(){specials=document.getElementById('specials-text').value;localStorage.setItem('specials',specials);alert('Specials updated')}
+function renderAdmin(){const ap=document.getElementById('admin-products');ap.innerHTML='';products.forEach((p,i)=>{ap.innerHTML+=`<div>${p.title} - $${p.price} <button onclick='deleteProduct(${i})'>Delete</button></div>`});document.getElementById('admin-messages').innerHTML=messages.map(m=>`<div><b>${m.email}</b>: ${m.msg}</div>`).join('')||'No messages yet.';document.getElementById('admin-orders').innerHTML=orders.map((o,i)=>`<div>Order ${i+1}: ${o.items.map(x=>x.title).join(', ')}</div>`).join('')||'No orders yet.';document.getElementById('specials-text').value=specials}
+function deleteProduct(i){products.splice(i,1);localStorage.setItem('products',JSON.stringify(products));renderProducts();renderAdmin()}
+function factoryReset(){if(confirm('Reset all data?')){localStorage.clear();products=[];cart=[];messages=[];orders=[];specials="No specials yet.";renderProducts();renderCart();renderAdmin();alert('Reset complete')}};renderProducts();
+
+// Add to home screen prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('a2hs').style.display='flex'});
+function dismissA2HS(){document.getElementById('a2hs').style.display='none';if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null})}}
+setTimeout(()=>{if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){document.getElementById('ios-instr').style.display='block'}},5000);
+</script>
+</body>
+</html>
